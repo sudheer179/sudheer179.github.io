@@ -186,6 +186,19 @@ details.more ul{margin-top:10px}
 .card .link{font-size:.9rem; padding-top:12px; border-top:1px dashed var(--line)}
 .card .link a{font-weight:600; text-decoration:none}
 .card .link a:hover{text-decoration:underline}
+
+/* ux */
+.ux-lead{font-size:var(--step-1); max-width:60ch; margin-bottom:28px}
+.ux-grid{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:20px}
+.ux-item{border:1px solid var(--line); border-radius:var(--radius); padding:22px; background:var(--surface); display:flex; flex-direction:column; gap:8px; transition:border-color .25s ease, transform .25s ease}
+.ux-item:hover{border-color:var(--accent); transform:translateY(-3px)}
+.ux-item.ai{grid-column:1 / -1; background:linear-gradient(135deg, var(--accent-soft), var(--surface))}
+.ux-item .kicker{font-family:var(--f-mono); font-size:var(--step--1); color:var(--accent)}
+.ux-item h3{font-size:var(--step-1); font-weight:700}
+.ux-item p{color:var(--muted); font-size:.95rem; max-width:75ch}
+.ux-item.ai p{color:var(--ink)}
+.ux-item .stack{display:flex; flex-wrap:wrap; gap:6px; list-style:none; margin:4px 0 0; padding:0}
+.ux-item .stack li{font-family:var(--f-mono); font-size:.74rem; padding:3px 8px; border-radius:6px; background:var(--surface); border:1px solid var(--line); color:var(--accent)}
 .thumb{position:relative; display:block; aspect-ratio:16/10; max-width:100%; border-radius:10px; overflow:hidden; border:1px solid var(--line); background:linear-gradient(135deg, var(--accent-soft), var(--surface)); text-decoration:none}
 .thumb img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:top; z-index:1; transition:transform .5s ease}
 .card:hover .thumb img{transform:scale(1.04)}
@@ -235,6 +248,7 @@ footer .wrap{display:flex; flex-wrap:wrap; justify-content:space-between; gap:12
 @media (max-width:900px){
   .hero .wrap,.about,.contact{grid-template-columns:1fr; gap:32px}
   .projects{grid-template-columns:repeat(2, minmax(0,1fr))}
+  .ux-grid{grid-template-columns:1fr}
 }
 @media (max-width:620px){
   .hero{padding-block:44px 40px}
@@ -255,6 +269,7 @@ footer .wrap{display:flex; flex-wrap:wrap; justify-content:space-between; gap:12
     <nav class="nav" aria-label="Sections">
       <a href="#about" class="opt">About</a>
       <a href="#skills" class="opt">Skills</a>
+      <a href="#ux" class="opt">UX</a>
       <a href="#experience">Experience</a>
       <a href="#projects">Projects</a>
       <a href="#education" class="opt">Education</a>
@@ -334,10 +349,41 @@ footer .wrap{display:flex; flex-wrap:wrap; justify-content:space-between; gap:12
     </div>
   </section>
 
+  <!-- UX -->
+  <section class="block" id="ux">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="tag">03</span><h2>UX &amp; UI Design</h2></div>
+      <p class="ux-lead reveal">I'm passionate about learning UX and UI together. I want to understand why a screen works for the people using it, not only how to build it, and I bring that into my front-end work every day.</p>
+      <div class="ux-grid">
+        <article class="ux-item ai reveal">
+          <span class="kicker">Current project · St. Jude Children's Research Hospital</span>
+          <h3>AI-assisted design and build</h3>
+          <p>On the St. Jude donation platform I use Claude AI and GitHub Copilot in VS Code for scaffolding components, refactoring, and writing unit tests. It took roughly a third off the routine work, leaving more time to focus on usability and the details of the giving experience.</p>
+          <ul class="stack"><li>Claude AI</li><li>GitHub Copilot</li><li>VS Code</li><li>Figma</li></ul>
+        </article>
+        <article class="ux-item reveal">
+          <span class="kicker">Figma → components</span>
+          <h3>Building straight from design</h3>
+          <p>I build components directly from the design team's Figma files and review each one in Storybook and Chromatic against the design before it lands.</p>
+        </article>
+        <article class="ux-item reveal">
+          <span class="kicker">WCAG 2.1 AA</span>
+          <h3>Accessibility as a constant</h3>
+          <p>Accessibility has been part of every product I've worked on, across healthcare, retail, and insurance, with Jest and React Testing Library covering the checks.</p>
+        </article>
+        <article class="ux-item reveal">
+          <span class="kicker">Mobile-first</span>
+          <h3>Designing for the phone first</h3>
+          <p>Breakpoints and touch targets planned for phone donors first at St. Jude, and ordering screens designed for in-store tablets and guest phones at Shake Shack.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <!-- EXPERIENCE -->
   <section class="block" id="experience">
     <div class="wrap">
-      <div class="sec-head reveal"><span class="tag">03</span><h2>Work experience</h2></div>
+      <div class="sec-head reveal"><span class="tag">04</span><h2>Work experience</h2></div>
       <ol class="timeline">
 
         <li class="job current reveal">
@@ -451,7 +497,7 @@ footer .wrap{display:flex; flex-wrap:wrap; justify-content:space-between; gap:12
   <!-- PROJECTS -->
   <section class="block" id="projects">
     <div class="wrap">
-      <div class="sec-head reveal"><span class="tag">04</span><h2>Projects</h2></div>
+      <div class="sec-head reveal"><span class="tag">05</span><h2>Projects</h2></div>
       <div class="projects">
         <article class="card reveal">
           <a class="thumb" href="https://www.stjude.org/donate/donate-to-st-jude.html" target="_blank" rel="noopener" aria-label="Open stjude.org"><img src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fwww.stjude.org%2Fdonate%2Fdonate-to-st-jude.html?w=800&amp;h=500" alt="Screenshot of the St. Jude donation page" loading="lazy" onerror="this.remove()"><span class="thumb-fallback">stjude.org</span><span class="thumb-domain">stjude.org ↗</span></a>
@@ -505,7 +551,7 @@ footer .wrap{display:flex; flex-wrap:wrap; justify-content:space-between; gap:12
   <!-- EDUCATION -->
   <section class="block" id="education">
     <div class="wrap">
-      <div class="sec-head reveal"><span class="tag">05</span><h2>Education</h2></div>
+      <div class="sec-head reveal"><span class="tag">06</span><h2>Education</h2></div>
       <div class="edu">
         <div class="edu-item reveal">
           <span class="deg">M.S.</span>
@@ -526,7 +572,7 @@ footer .wrap{display:flex; flex-wrap:wrap; justify-content:space-between; gap:12
   <!-- CONTACT -->
   <section class="block" id="contact">
     <div class="wrap">
-      <div class="sec-head reveal"><span class="tag">06</span><h2>Contact</h2></div>
+      <div class="sec-head reveal"><span class="tag">07</span><h2>Contact</h2></div>
       <div class="contact">
         <p class="lead reveal">Open to conversations about front-end engineering roles and projects. Email is the quickest way to reach me.</p>
         <div class="links reveal">
